@@ -1,0 +1,238 @@
+<section class="admin-page">
+  <div class="admin-header">
+    <div>
+      <span class="section-label">M&DEN'S AUTO</span>
+      <h1>Панель администратора</h1>
+      <p>Управление автомобилями автосалона</p>
+    </div>
+
+    <a routerLink="/catalog" class="back-link">← К каталогу</a>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card">
+      <span>Всего автомобилей</span>
+      <strong>{{ cars().length }}</strong>
+    </div>
+
+    <div class="stat-card">
+      <span>Статус системы</span>
+      <strong class="status">Активна</strong>
+    </div>
+  </div>
+
+  @if (message()) {
+    <div class="admin-message">{{ message() }}</div>
+  }
+
+  @if (uploadMessage()) {
+    <div class="admin-message">{{ uploadMessage() }}</div>
+  }
+
+  <div class="cars-heading">
+    <div>
+      <h2>Автомобили в каталоге</h2>
+      <span>{{ cars().length }} записей</span>
+    </div>
+
+    <button class="add-car-btn" (click)="openForm()">
+      + Добавить автомобиль
+    </button>
+  </div>
+
+  @if (formVisible()) {
+    <div class="car-form">
+      <div class="form-heading">
+        <h2>
+          {{ editingCarId() !== null ? 'Редактирование автомобиля' : 'Новый автомобиль' }}
+        </h2>
+        <button class="close-form" (click)="closeForm()">×</button>
+      </div>
+
+      <form (ngSubmit)="addCar()">
+        <div class="form-grid">
+          <label>
+            Марка *
+            <input name="brand" [(ngModel)]="brand" required>
+          </label>
+
+          <label>
+            Модель *
+            <input name="model" [(ngModel)]="model" required>
+          </label>
+
+          <label>
+            Год выпуска *
+            <input name="year" type="number" [(ngModel)]="year"
+                   min="1900" max="2100" required>
+          </label>
+
+          <label>
+            Цена, ₽ *
+            <input name="price" type="number" [(ngModel)]="price"
+                   min="1" required>
+          </label>
+
+          <label>
+            Пробег, км *
+            <input name="mileage" type="number" [(ngModel)]="mileage"
+                   min="0" required>
+          </label>
+
+          <label>
+            Привод *
+            <select name="drive" [(ngModel)]="drive" required>
+              <option value="">Выберите привод</option>
+              <option value="Передний">Передний</option>
+              <option value="Задний">Задний</option>
+              <option value="Полный">Полный</option>
+            </select>
+          </label>
+
+          <label>
+            Количество владельцев *
+            <input name="owners" type="number" [(ngModel)]="owners"
+                   min="0" required>
+          </label>
+
+          <label>
+            Двигатель
+            <input name="engine" [(ngModel)]="engine"
+                   placeholder="Например, 2.0 л, бензин">
+          </label>
+
+          <label>
+            Коробка передач
+            <select name="transmission" [(ngModel)]="transmission">
+              <option value="">Не выбрана</option>
+              <option value="Механическая">Механическая</option>
+              <option value="Автоматическая">Автоматическая</option>
+              <option value="Вариатор">Вариатор</option>
+              <option value="Робот">Робот</option>
+            </select>
+          </label>
+
+          <label>
+            Телефон продавца *
+            <input name="phone" type="tel" [(ngModel)]="phone"
+                   placeholder="+7 900 000-00-00" required>
+          </label>
+        </div>
+
+        <div class="full-field upload-field">
+          <label for="imagesUpload">Фотографии автомобиля *</label>
+
+          <input
+            id="imagesUpload"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            multiple
+            (change)="onImagesSelected($event)"
+          >
+
+          <small>Можно выбрать до 20 фотографий в формате JPG, PNG или WebP. Максимум 15 МБ на файл.</small>
+
+          @if (uploadingImages()) {
+            <p class="upload-status">Загружаем фотографии...</p>
+          }
+
+          <label for="imagesText">Пути к фотографиям</label>
+
+          <textarea
+            id="imagesText"
+            name="imagesText"
+            [(ngModel)]="imagesText"
+            rows="4"
+            placeholder="/cars/uploads/photo.jpg"
+            required
+          ></textarea>
+
+          <small>Пути заполняются автоматически после загрузки. Их также можно указать вручную.</small>
+        </div>
+
+
+        <div class="full-field upload-field">
+          <label for="videoUpload">Видео автомобиля</label>
+
+          <input
+            id="videoUpload"
+            type="file"
+            accept="video/mp4,video/webm,video/quicktime"
+            (change)="onVideoSelected($event)"
+          >
+
+          <small>Поддерживаются MP4, WebM и MOV. Максимальный размер — 100 МБ.</small>
+
+          @if (uploadingVideo()) {
+            <p class="upload-status">Загружаем видео...</p>
+          }
+
+          <label for="videoPath">Путь к видео</label>
+
+          <input
+            id="videoPath"
+            name="video"
+            [(ngModel)]="video"
+            placeholder="/cars/uploads/video.mp4"
+          >
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="cancel-btn" (click)="closeForm()">
+            Отмена
+          </button>
+
+          <button
+            type="submit"
+            class="save-btn"
+            [disabled]="saving() || uploadingImages() || uploadingVideo()"
+          >
+            @if (saving()) {
+              Сохраняем...
+            } @else if (uploadingImages() || uploadingVideo()) {
+              Загружаем файлы...
+            } @else {
+              {{ editingCarId() !== null ? 'Сохранить изменения' : 'Добавить автомобиль' }}
+            }
+          </button>
+        </div>
+      </form>
+    </div>
+  }
+
+  @if (loading()) {
+    <p class="empty-message">Загружаем автомобили...</p>
+  } @else if (cars().length > 0) {
+    <div class="table-wrapper">
+      <table>
+        <thead>
+        <tr>
+          <th>Автомобиль</th>
+          <th>Год</th>
+          <th>Пробег</th>
+          <th>Цена</th>
+          <th>Действия</th>
+        </tr>
+        </thead>
+
+        <tbody>
+          @for (car of cars(); track car.id) {
+            <tr>
+              <td class="car-name">{{ car.brand }} {{ car.model }}</td>
+              <td>{{ car.year }}</td>
+              <td>{{ car.mileage | number }} км</td>
+              <td class="car-price">{{ car.price | number }} ₽</td>
+              <td class="actions">
+                <a [routerLink]="['/car', car.id]">Просмотр</a>
+                <button class="edit-btn" (click)="editCar(car)">Изменить</button>
+                <button (click)="deleteCar(car)">Удалить</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <p class="empty-message">В каталоге пока нет автомобилей.</p>
+  }
+</section>

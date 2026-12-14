@@ -1,1 +1,39 @@
-/* You can add global styles to this file, and also import other style files */
+
+/* Сброс стандартных отступов */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Основные настройки страницы */
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  background-color: #080808;
+  color: #f5f5f5;
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  overflow-x: hidden;
+}
+
+/* Основной контейнер Angular */
+
+app-root {
+  display: block;
+  min-height: 100vh;
+}
+
+/* Цвет выделения текста */
+
+::selection {
+  background-color: #c9a34e;
+  color: #080808;
+}

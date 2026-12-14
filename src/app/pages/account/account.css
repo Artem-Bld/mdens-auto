@@ -1,0 +1,393 @@
+.account-page {
+  min-height: calc(100vh - 80px);
+  padding: 70px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:
+    radial-gradient(ellipse at 50% 30%, #1b1811 0%, #080808 65%);
+}
+
+.account-container {
+  width: 100%;
+  max-width: 470px;
+}
+
+.account-brand {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.account-brand > span {
+  color: #c9a34e;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 4px;
+}
+
+.account-brand h1 {
+  margin: 18px 0 10px;
+  font-size: 38px;
+}
+
+.account-brand h1 strong {
+  color: #c9a34e;
+}
+
+.account-brand p {
+  color: #888;
+  font-size: 14px;
+}
+
+.account-card {
+  padding: 35px;
+  background: #111;
+  border: 1px solid #30291c;
+  border-radius: 5px;
+  box-shadow: 0 20px 60px #0008;
+}
+
+.mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 5px;
+  background: #080808;
+  margin-bottom: 30px;
+}
+
+.mode-switch button {
+  padding: 13px;
+  color: #888;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.mode-switch button.active {
+  color: #080808;
+  background: #c9a34e;
+  font-weight: 700;
+}
+
+.form-heading {
+  margin-bottom: 25px;
+}
+
+.form-heading h2 {
+  font-size: 24px;
+  margin-bottom: 9px;
+}
+
+.form-heading p {
+  color: #888;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.account-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.account-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  color: #c9c9c9;
+  font-size: 13px;
+}
+
+.account-card input {
+  width: 100%;
+  padding: 15px;
+  color: #fff;
+  background: #090909;
+  border: 1px solid #333;
+  border-radius: 3px;
+  outline: none;
+  font-size: 14px;
+  transition: border-color 0.3s;
+}
+
+.account-card input:focus {
+  border-color: #c9a34e;
+}
+
+.account-card input::placeholder {
+  color: #555;
+}
+
+.submit-button {
+  width: 100%;
+  margin-top: 8px;
+  padding: 16px;
+  color: #080808;
+  background: #c9a34e;
+  border: none;
+  border-radius: 3px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.submit-button:hover {
+  background: #e0bd70;
+}
+
+.submit-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.message {
+  padding: 12px;
+  border-radius: 3px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.error-message {
+  color: #ff9a9a;
+  background: #351919;
+  border: 1px solid #642d2d;
+}
+
+.success-message {
+  color: #a7e5b3;
+  background: #14291a;
+  border: 1px solid #285b35;
+}
+
+.form-footer {
+  margin-top: 25px;
+  color: #666;
+  font-size: 11px;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+.form-eyebrow {
+  display: block;
+  color: #c9a34e;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.profile-icon {
+  width: 75px;
+  height: 75px;
+  margin: 25px auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #080808;
+  background: #c9a34e;
+  border-radius: 50%;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.profile-card h2 {
+  margin-bottom: 28px;
+  text-align: center;
+  font-size: 24px;
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.profile-info div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #292929;
+}
+
+.profile-info span {
+  color: #888;
+  font-size: 12px;
+}
+
+.profile-info strong {
+  color: #eee;
+  font-size: 14px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 500px) {
+  .account-page {
+    padding: 45px 15px;
+  }
+
+  .account-card {
+    padding: 25px 20px;
+  }
+
+  .account-brand h1 {
+    font-size: 31px;
+  }
+}
+
+.favorites-section {
+  margin: 35px 0 25px;
+  padding-top: 25px;
+  border-top: 1px solid #333;
+}
+
+.favorites-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.favorites-heading h2 {
+  margin-top: 9px;
+  font-size: 21px;
+}
+
+.favorites-count {
+  min-width: 32px;
+  height: 32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #080808;
+  background: #c9a34e;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.favorite-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.favorite-card {
+  display: grid;
+  grid-template-columns: 115px 1fr;
+  gap: 15px;
+  padding: 12px;
+  background: #090909;
+  border: 1px solid #292929;
+  border-radius: 3px;
+}
+
+.favorite-image {
+  display: block;
+  width: 115px;
+  height: 105px;
+  overflow: hidden;
+  background: #151515;
+}
+
+.favorite-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.favorite-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
+}
+
+.favorite-year {
+  color: #c9a34e;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.favorite-title {
+  color: #f5f5f5;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.favorite-title:hover {
+  color: #c9a34e;
+}
+
+.favorite-content strong {
+  color: #c9a34e;
+  font-size: 15px;
+}
+
+.remove-favorite {
+  padding: 0;
+  color: #888;
+  background: none;
+  border: none;
+  font-size: 11px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.remove-favorite:hover {
+  color: #e58b8b;
+}
+
+.favorites-empty {
+  padding: 30px 15px;
+  text-align: center;
+  background: #090909;
+  border: 1px solid #292929;
+}
+
+.favorites-empty > span {
+  color: #c9a34e;
+  font-size: 35px;
+}
+
+.favorites-empty h3 {
+  margin: 12px 0;
+  font-size: 17px;
+}
+
+.favorites-empty p {
+  margin-bottom: 15px;
+  color: #888;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.favorites-empty a {
+  color: #c9a34e;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+@media (max-width: 420px) {
+  .favorite-card {
+    grid-template-columns: 90px 1fr;
+    gap: 10px;
+  }
+
+  .favorite-image {
+    width: 90px;
+    height: 90px;
+  }
+
+  .favorite-title {
+    font-size: 12px;
+  }
+}
+

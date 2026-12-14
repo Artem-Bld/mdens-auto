@@ -1,0 +1,134 @@
+<section class="details-page">
+
+  <a routerLink="/catalog" class="back-link">
+    ← Вернуться в каталог
+  </a>
+
+  @if (loading()) {
+    <div class="status-message">
+      Загружаем автомобиль...
+    </div>
+  }
+
+  @if (error()) {
+    <div class="status-message">
+      <h2>Автомобиль не найден</h2>
+      <a routerLink="/catalog">Вернуться в каталог</a>
+    </div>
+  }
+
+  @if (car(); as currentCar) {
+
+    <div class="details-heading">
+      <span class="eyebrow">M&DEN'S AUTO / COLLECTION</span>
+
+      <h1>
+        {{ currentCar.brand }}
+        <span>{{ currentCar.model }}</span>
+      </h1>
+
+      <p>{{ currentCar.year }} год выпуска</p>
+    </div>
+
+    <div class="details-layout">
+
+      <div class="gallery">
+
+        <div class="main-image">
+          @if (selectedImage()) {
+            <img
+              [src]="selectedImage()"
+              [alt]="currentCar.brand + ' ' + currentCar.model"
+            >
+          }
+        </div>
+
+        @if (currentCar.images?.length) {
+          <div class="thumbnails">
+            @for (image of currentCar.images; track image) {
+              <button
+                class="thumbnail"
+                [class.active]="selectedImage() === image"
+                (click)="selectImage(image)"
+              >
+                <img [src]="image" alt="Фотография автомобиля">
+              </button>
+            }
+          </div>
+        }
+
+        @if (currentCar.video) {
+          <div class="video-section">
+            <h2>Видео автомобиля</h2>
+
+            <video controls preload="metadata">
+              <source [src]="currentCar.video">
+              Ваш браузер не поддерживает воспроизведение видео.
+            </video>
+          </div>
+        }
+
+      </div>
+
+      <aside class="car-information">
+
+        <span class="info-label">СТОИМОСТЬ АВТОМОБИЛЯ</span>
+
+        <div class="price">
+          {{ currentCar.price | number }} ₽
+        </div>
+
+        <div class="info-divider"></div>
+
+        <h2>Характеристики</h2>
+
+        <div class="specifications">
+
+          <div class="spec-row">
+            <span>Год выпуска</span>
+            <strong>{{ currentCar.year }}</strong>
+          </div>
+
+          <div class="spec-row">
+            <span>Пробег</span>
+            <strong>{{ currentCar.mileage | number }} км</strong>
+          </div>
+
+          <div class="spec-row">
+            <span>Двигатель</span>
+            <strong>{{ currentCar.engine || 'Не указан' }}</strong>
+          </div>
+
+          <div class="spec-row">
+            <span>Коробка передач</span>
+            <strong>{{ currentCar.transmission || 'Не указана' }}</strong>
+          </div>
+
+          <div class="spec-row">
+            <span>Привод</span>
+            <strong>{{ currentCar.drive || 'Не указан' }}</strong>
+          </div>
+
+          <div class="spec-row">
+            <span>Количество владельцев</span>
+            <strong>{{ currentCar.owners }}</strong>
+          </div>
+
+        </div>
+
+        <div class="contact-block">
+          <span class="info-label">ЗАИНТЕРЕСОВАЛ АВТОМОБИЛЬ?</span>
+
+          <a class="call-button" [href]="'tel:' + currentCar.phone">
+            Позвонить продавцу
+          </a>
+
+          <p>Свяжитесь с нами по телефону для уточнения деталей.</p>
+        </div>
+
+      </aside>
+
+    </div>
+  }
+
+</section>

@@ -1,0 +1,123 @@
+<section class="catalog">
+
+  <div class="catalog-heading">
+    <span class="eyebrow">M&DEN'S AUTO / COLLECTION</span>
+
+    <h1>
+      Каталог <span>автомобилей</span>
+    </h1>
+
+    <p>
+      Выбери автомобиль, который подходит именно тебе.
+      Только проверенные предложения с пробегом.
+    </p>
+  </div>
+
+  <div class="catalog-toolbar">
+
+    <div class="search-box">
+      <span>⌕</span>
+      <input
+        type="text"
+        placeholder="Поиск автомобиля..."
+        [(ngModel)]="searchQuery"
+      >
+    </div>
+
+    <div class="filters">
+
+      <select [(ngModel)]="selectedBrand">
+        <option value="">Все марки</option>
+
+        @for (brand of brands; track brand) {
+          <option [value]="brand">{{ brand }}</option>
+        }
+      </select>
+
+      <input
+        type="number"
+        placeholder="Цена от"
+        [(ngModel)]="minPrice"
+      >
+
+      <input
+        type="number"
+        placeholder="Цена до"
+        [(ngModel)]="maxPrice"
+      >
+
+    </div>
+
+  </div>
+
+  @if (favoriteMessage()) {
+    <div class="favorite-message">
+      {{ favoriteMessage() }}
+      <a routerLink="/account">Войти в аккаунт</a>
+    </div>
+  }
+
+  <div class="catalog-info">
+    <span>НАШИ ПРЕДЛОЖЕНИЯ</span>
+    <span>{{ filteredCars.length }} АВТОМОБИЛЕЙ</span>
+  </div>
+
+  @if (filteredCars.length > 0) {
+
+    <div class="cars-grid">
+
+      @for (car of filteredCars; track car.id) {
+
+        <article class="car-card" [routerLink]="['/car', car.id]">
+
+          <div class="car-image">
+            <img [src]="car.images[0]" [alt]="car.brand + ' ' + car.model">
+
+            <button
+              class="favorite-btn"
+              [class.active]="isFavorite(car.id)"
+              (click)="toggleFavorite(car.id)"
+              aria-label="Добавить в избранное"
+            >
+              {{ isFavorite(car.id) ? '♥' : '♡' }}
+            </button>
+          </div>
+
+          <div class="car-content">
+
+            <span class="car-year">{{ car.year }} ГОД</span>
+
+            <h2>{{ car.brand }} {{ car.model }}</h2>
+
+            <div class="car-details">
+              <span>{{ car.mileage | number }} км</span>
+              <span>{{ car.engine }}</span>
+              <span>{{ car.transmission }}</span>
+            </div>
+
+            <div class="car-footer">
+              <strong>{{ car.price | number }} ₽</strong>
+              <span>{{ car.owners }} владельца</span>
+            </div>
+
+          </div>
+
+        </article>
+
+      }
+
+    </div>
+
+  } @else {
+
+    <div class="empty-catalog">
+      <span>01 / COLLECTION</span>
+      <h2>Автомобили готовятся к показу.</h2>
+      <p>
+        Скоро здесь появятся наши актуальные предложения.
+      </p>
+    </div>
+
+  }
+
+</section>

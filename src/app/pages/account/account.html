@@ -1,0 +1,240 @@
+<section class="account-page">
+
+  <div class="account-container">
+
+    <div class="account-brand">
+      <span>M&DEN'S AUTO</span>
+      <h1>Личный <strong>кабинет</strong></h1>
+      <p>Ваш персональный доступ к миру автомобилей.</p>
+    </div>
+
+    @if (currentUser(); as user) {
+
+      <div class="account-card profile-card">
+
+        <span class="form-eyebrow">PERSONAL ACCOUNT</span>
+
+        <div class="profile-icon">M</div>
+
+        <h2>Добро пожаловать!</h2>
+
+        <div class="profile-info">
+          <div>
+            <span>Имя</span>
+            <strong>{{ user.name }}</strong>
+          </div>
+
+          <div>
+            <span>Электронная почта</span>
+            <strong>{{ user.email }}</strong>
+          </div>
+
+          <div>
+            <span>Тип аккаунта</span>
+            <strong>{{ user.role === 'admin' ? 'Администратор' : 'Покупатель' }}</strong>
+          </div>
+        </div>
+
+        <div class="favorites-section">
+
+          <div class="favorites-heading">
+            <div>
+              <span class="form-eyebrow">YOUR COLLECTION</span>
+              <h2>Моё избранное</h2>
+            </div>
+
+            <span class="favorites-count">
+              {{ favoriteCars().length }}
+            </span>
+          </div>
+
+          @if (favoritesLoading()) {
+            <p class="favorites-empty">Загружаем избранное...</p>
+          } @else if (favoriteCars().length > 0) {
+
+            <div class="favorite-list">
+
+              @for (car of favoriteCars(); track car.id) {
+
+                <article class="favorite-card">
+
+                  <a
+                    class="favorite-image"
+                    [routerLink]="['/car', car.id]"
+                  >
+                    <img
+                      [src]="car.images[0]"
+                      [alt]="car.brand + ' ' + car.model"
+                    >
+                  </a>
+
+                  <div class="favorite-content">
+
+                    <span class="favorite-year">{{ car.year }} ГОД</span>
+
+                    <a
+                      class="favorite-title"
+                      [routerLink]="['/car', car.id]"
+                    >
+                      {{ car.brand }} {{ car.model }}
+                    </a>
+
+                    <strong>{{ car.price | number }} ₽</strong>
+
+                    <button
+                      class="remove-favorite"
+                      (click)="removeFavorite(car.id)"
+                    >
+                      Удалить из избранного
+                    </button>
+
+                  </div>
+
+                </article>
+
+              }
+
+            </div>
+
+          } @else {
+
+            <div class="favorites-empty">
+              <span>♡</span>
+              <h3>Здесь пока пусто</h3>
+              <p>Добавляй понравившиеся автомобили в каталог.</p>
+              <a routerLink="/catalog">Перейти в каталог →</a>
+            </div>
+
+          }
+
+        </div>
+
+        <button class="submit-button" (click)="logout()">
+          Выйти из аккаунта
+        </button>
+
+      </div>
+
+    } @else {
+
+      <div class="account-card">
+
+        <div class="mode-switch">
+          <button
+            [class.active]="mode() === 'login'"
+            (click)="setMode('login')"
+          >
+            Вход
+          </button>
+
+          <button
+            [class.active]="mode() === 'register'"
+            (click)="setMode('register')"
+          >
+            Регистрация
+          </button>
+        </div>
+
+        @if (mode() === 'login') {
+
+          <div class="form-heading">
+            <h2>С возвращением</h2>
+            <p>Войди в свой аккаунт M&DEN'S AUTO.</p>
+          </div>
+
+        } @else {
+
+          <div class="form-heading">
+            <h2>Создать аккаунт</h2>
+            <p>Зарегистрируйся, чтобы сохранять понравившиеся автомобили.</p>
+          </div>
+
+        }
+
+        <form (ngSubmit)="submit()">
+
+          @if (mode() === 'register') {
+            <label>
+              Твоё имя
+              <input
+                type="text"
+                name="name"
+                [(ngModel)]="name"
+                placeholder="Введите имя"
+                required
+              >
+            </label>
+          }
+
+          <label>
+            Электронная почта
+            <input
+              type="email"
+              name="email"
+              [(ngModel)]="email"
+              placeholder="example@mail.ru"
+              required
+            >
+          </label>
+
+          <label>
+            Пароль
+            <input
+              type="password"
+              name="password"
+              [(ngModel)]="password"
+              placeholder="Не менее 6 символов"
+              required
+            >
+          </label>
+
+          @if (mode() === 'register') {
+            <label>
+              Повторите пароль
+              <input
+                type="password"
+                name="confirmPassword"
+                [(ngModel)]="confirmPassword"
+                placeholder="Повторите пароль"
+                required
+              >
+            </label>
+          }
+
+          @if (errorMessage()) {
+            <div class="message error-message">
+              {{ errorMessage() }}
+            </div>
+          }
+
+          @if (successMessage()) {
+            <div class="message success-message">
+              {{ successMessage() }}
+            </div>
+          }
+
+          <button
+            class="submit-button"
+            type="submit"
+            [disabled]="loading()"
+          >
+            @if (loading()) {
+              Подождите...
+            } @else {
+              {{ mode() === 'login' ? 'Войти в аккаунт' : 'Зарегистрироваться' }}
+            }
+          </button>
+
+        </form>
+
+        <p class="form-footer">
+          M&DEN'S AUTO — автомобили с характером.
+        </p>
+
+      </div>
+
+    }
+
+  </div>
+
+</section>

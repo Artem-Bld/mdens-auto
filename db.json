@@ -1,0 +1,141 @@
+{
+  "cars": [
+    {
+      "id": 1,
+      "brand": "Infiniti",
+      "model": "FX45",
+      "year": 2003,
+      "price": 490000,
+      "mileage": 255000,
+      "drive": "Полный",
+      "owners": 4,
+      "phone": "+7-999-888-77-66",
+      "images": [
+        "/cars/infiniti-fx45/1.jpg",
+        "/cars/infiniti-fx45/2.jpg",
+        "/cars/infiniti-fx45/3.jpg",
+        "/cars/infiniti-fx45/4.jpg",
+        "/cars/infiniti-fx45/5.jpg",
+        "/cars/infiniti-fx45/6.jpg"
+      ],
+      "video": "/cars/infiniti-fx45/1.MOV"
+    },
+    {
+      "id": 2,
+      "brand": "Kia",
+      "model": "Ceed",
+      "year": 2015,
+      "price": 1050000,
+      "mileage": 130000,
+      "drive": "Передний",
+      "owners": 3,
+      "phone": "+7-999-888-77-66",
+      "images": [
+        "/cars/kia-ceed/1.jpg",
+        "/cars/kia-ceed/2.jpg",
+        "/cars/kia-ceed/3.jpg",
+        "/cars/kia-ceed/4.jpg",
+        "/cars/kia-ceed/5.jpg",
+        "/cars/kia-ceed/6.jpg",
+        "/cars/kia-ceed/7.jpg",
+        "/cars/kia-ceed/8.jpg",
+        "/cars/kia-ceed/9.jpg",
+        "/cars/kia-ceed/10.jpg"
+      ]
+    },
+    {
+      "id": 3,
+      "brand": "Kia",
+      "model": "Sportage",
+      "year": 2014,
+      "price": 1220000,
+      "mileage": 153000,
+      "drive": "Полный",
+      "owners": 1,
+      "engine": "2.0",
+      "transmission": "AT",
+      "phone": "+7-999-888-77-66",
+      "images": [
+        "/cars/kia-sportage/1.jpg",
+        "/cars/kia-sportage/2.jpg",
+        "/cars/kia-sportage/3.jpg",
+        "/cars/kia-sportage/4.jpg",
+        "/cars/kia-sportage/5.jpg",
+        "/cars/kia-sportage/6.jpg",
+        "/cars/kia-sportage/7.jpg",
+        "/cars/kia-sportage/8.jpg"
+      ]
+    },
+    {
+      "id": 4,
+      "brand": "Mazda",
+      "model": "6",
+      "year": 2002,
+      "price": 385000,
+      "mileage": 250000,
+      "drive": "Передний",
+      "owners": 5,
+      "engine": "2.3",
+      "transmission": "AT",
+      "phone": "+7-999-888-77-66",
+      "images": [
+        "/cars/mazda-6/1.jpg",
+        "/cars/mazda-6/2.jpg",
+        "/cars/mazda-6/3.jpg",
+        "/cars/mazda-6/4.jpg",
+        "/cars/mazda-6/5.jpg",
+        "/cars/mazda-6/6.jpg"
+      ]
+    },
+    {
+      "id": 5,
+      "brand": "Nissan",
+      "model": "Terrano",
+      "year": 2016,
+      "price": 1000000,
+      "mileage": 154000,
+      "drive": "Полный",
+      "owners": 3,
+      "engine": "2.0",
+      "transmission": "AT",
+      "phone": "+7-999-888-77-66",
+      "images": [
+        "/cars/nissan-terrano/1.jpg",
+        "/cars/nissan-terrano/2.jpg",
+        "/cars/nissan-terrano/3.jpg",
+        "/cars/nissan-terrano/4.jpg",
+        "/cars/nissan-terrano/5.jpg",
+        "/cars/nissan-terrano/6.jpg",
+        "/cars/nissan-terrano/7.jpg"
+      ],
+      "video": "/cars/nissan-terrano/1.MOV"
+    },
+    {
+      "id": 6,
+      "brand": "SsangYong",
+      "model": "Kyron",
+      "year": 2008,
+      "price": 530000,
+      "mileage": 239000,
+      "drive": "Полный",
+      "owners": 4,
+      "transmission": "AT",
+      "phone": "+7-999-888-77-66",
+      "images": [
+        "/cars/ssangyong-kyron/1.jpg",
+        "/cars/ssangyong-kyron/2.jpg",
+        "/cars/ssangyong-kyron/3.jpg",
+        "/cars/ssangyong-kyron/4.jpg",
+        "/cars/ssangyong-kyron/5.jpg",
+        "/cars/ssangyong-kyron/6.jpg",
+        "/cars/ssangyong-kyron/7.jpg",
+        "/cars/ssangyong-kyron/8.jpg",
+        "/cars/ssangyong-kyron/9.jpg",
+        "/cars/ssangyong-kyron/10.jpg"
+      ],
+      "video": "/cars/ssangyong-kyron/1.MOV"
+    }
+  ],
+  "users": [],
+  "favorites": []
+}

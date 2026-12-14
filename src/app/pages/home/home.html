@@ -1,0 +1,60 @@
+
+<section class="cars-section">
+
+  <div class="section-header">
+    <div>
+      <span class="section-label">M&DEN'S AUTO</span>
+      <h2>Наши автомобили</h2>
+      <p>Подобранные автомобили с пробегом.</p>
+    </div>
+
+    <span class="cars-count">
+      {{ cars().length }} АВТОМОБИЛЕЙ
+    </span>
+  </div>
+
+  <div class="cars-grid">
+
+    @for (car of cars(); track car.id) {
+
+      <article class="car-card">
+
+        <div class="car-image">
+          <img
+            [src]="car.images[0]"
+            [alt]="car.brand + ' ' + car.model"
+          >
+
+          <span class="car-year">
+            {{ car.year }}
+          </span>
+        </div>
+
+        <div class="car-info">
+
+          <h3>{{ car.brand }} {{ car.model }}</h3>
+
+          <div class="car-details">
+            <span>{{ car.mileage | number }} км</span>
+            <span>{{ car.owners }} владельцев</span>
+          </div>
+
+          <div class="car-bottom">
+            <strong>
+              {{ car.price | number }} ₽
+            </strong>
+
+            <span class="details-link">
+              Подробнее →
+            </span>
+          </div>
+
+        </div>
+
+      </article>
+
+    }
+
+  </div>
+
+</section>
