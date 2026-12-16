@@ -11,7 +11,7 @@ export class FavoriteService {
 
   private http = inject(HttpClient);
 
-  private apiUrl = 'http://localhost:3000/favorites';
+  private apiUrl = 'https://mdens-auto-api.onrender.com/favorites';
 
   getFavorites(userId: number): Observable<Favorite[]> {
     return this.http.get<Favorite[]>(

@@ -13,7 +13,7 @@ export class AuthService {
 
   private http = inject(HttpClient);
 
-  private apiUrl = 'http://localhost:3000/users';
+  private apiUrl = 'https://mdens-auto-api.onrender.com/users';
 
   currentUser = signal<SessionUser | null>(this.restoreSession());
 

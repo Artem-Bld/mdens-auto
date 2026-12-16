@@ -11,7 +11,7 @@ export class CarService {
 
   private http = inject(HttpClient);
 
-  private apiUrl = 'http://localhost:3000/cars';
+  private apiUrl = 'https://mdens-auto-api.onrender.com/cars';
 
   // Получение всех автомобилей
   getCars(): Observable<Car[]> {
