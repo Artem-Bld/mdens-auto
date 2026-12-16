@@ -138,7 +138,7 @@
   ],
   "users": [
     {
-      "email": "admin@mail.ru",
+      "email": "ad@mail.ru",
       "name": "TOM",
       "password": "123456",
       "role": "admin",
